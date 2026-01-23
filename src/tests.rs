@@ -10,7 +10,7 @@ mod tests{
 
     #[test]
     fn test_cbc() -> (){
-        let text = "Bella a tutti ragazzi sono FaviJ diocan";
+        let text = "Bella a tutti ragazzi sono FaviJ!!!";
         let bytes = text.as_bytes();
         let ciphertext = encrypt(bytes);
         println!("{}, {}", bytes.len(), ciphertext.iter().count());
@@ -50,7 +50,7 @@ mod tests{
 
     #[test]
     fn test_oracle() -> (){
-        let text = "Bella a tutti ragazzi sono FaviJ diocan";
+        let text = "Bella a tutti ragazzi sono FaviJ!!!";
         let bytes = text.as_bytes();
         let ciphertext = encrypt(bytes);
 
@@ -60,7 +60,7 @@ mod tests{
 
     #[test]
     fn test_oracle_padding_error() -> (){
-        let text = "Bella a tutti ragazzi sono FaviJ diocan";
+        let text = "Bella a tutti ragazzi sono FaviJ!!!";
         let bytes = text.as_bytes();
         let mut ciphertext = encrypt(bytes);
         let last_byte = ciphertext.iter().count() - 17; // last byte of second last block

@@ -1,5 +1,5 @@
 
-use vaudenay::utils::{encrypt, search_padding, inc_w_overflow, dec_w_overflow, oracle};
+use vaudenay::utils::{encrypt, search_padding};
 use vaudenay::components::pkcs7::unpad;
 use std::fs::File;
 use std::io::prelude::*;
@@ -43,16 +43,7 @@ fn main() {
             }
     
             search_padding(&mut ciphertext, byte);
-    
-            //pkcs7 padding verifying
-            ciphertext[byte-1] = inc_w_overflow(ciphertext[byte-1]);
-            if !oracle(&ciphertext) {
-                ciphertext[byte-1] = dec_w_overflow(ciphertext[byte-1]);
-                search_padding(&mut ciphertext, byte);
-            }
-            else{
-                ciphertext[byte-1] = dec_w_overflow(ciphertext[byte-1]); 
-            }
+
             
             // intermediate deciphered byte
             let intermediate_byte = ciphertext[byte] ^ byte_cnt;
